@@ -2156,4 +2156,24 @@ boot();
 <script>
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{r.addEventListener('updatefound',()=>{const w=r.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){const s=document.getElementById('status');if(s)s.textContent='Hi ha una versió nova de Verdeja: tanca-la i torna-la a obrir.';}});});}).catch(()=>{});});}
 </script>
+<script>
+/* Ajuda amb la càmera: navegadors interns i permisos */
+(function(){
+const ua=navigator.userAgent||'';
+const inApp=/; wv\)|FBAN|FBAV|Instagram|Line\/|Twitter|Snapchat|TikTok|musical_ly|Telegram|WhatsApp/i.test(ua);
+const isAndroid=/Android/i.test(ua);
+function banner(){if(!inApp||document.getElementById('inappB'))return;const d=document.createElement('div');d.id='inappB';d.setAttribute('role','alert');
+ d.style.cssText='position:sticky;top:0;z-index:9999;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:12px 16px;background:#F2C230;color:#1C1608;font:600 .95rem/1.35 system-ui,sans-serif;display:flex;gap:10px;align-items:center';
+ d.innerHTML='<span style="flex:1">Ara Verdeja està oberta dins d\'una altra app i la càmera pot no funcionar. Toca el menú <b>⋮</b> i tria <b>Obre a Chrome</b>.</span><button type="button" style="border:0;background:rgba(255,255,255,.6);border-radius:999px;padding:8px 12px;font:inherit;cursor:pointer">D\'acord</button>';
+ d.querySelector('button').onclick=()=>d.remove();document.body.prepend(d);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',banner);else banner();
+function tell(msg){const s=document.getElementById('status');if(!s)return;s.textContent=msg;setTimeout(()=>{if(s.textContent===msg)s.textContent='';},12000);}
+const permTxt=isAndroid?'Si no s\'obre la càmera, Chrome no té permís: Configuració del mòbil › Aplicacions › Chrome › Permisos › Càmera › Permet. Mentrestant, fes la foto amb la càmera i tria-la amb «Galeria».':'Si no s\'obre la càmera, revisa que el navegador tingui permís de càmera a la configuració del mòbil, o fes la foto i tria-la amb «Galeria».';
+document.addEventListener('click',e=>{const inp=e.target.closest&&e.target.closest('input[type=file][capture]');if(!inp)return;
+ let left=false,got=false;const onVis=()=>{if(document.hidden)left=true;};const onChg=()=>{got=true;};
+ document.addEventListener('visibilitychange',onVis);inp.addEventListener('change',onChg,{once:true});
+ setTimeout(()=>{if(!left&&!got&&!document.hidden){tell(inApp?'La càmera no s\'ha obert. Obre Verdeja a Chrome (menú ⋮ › Obre a Chrome) i torna-ho a provar.':permTxt);}document.removeEventListener('visibilitychange',onVis);},3500);
+},true);
+})();
+</script>
 </body></html>
