@@ -12,7 +12,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
 <style>
 /* Layout: eina d'una columna — pestanyes d'espai, foto com a escenari, controls i biblioteca a sota (polze-primer al mòbil) */
 :root{
@@ -486,41 +486,138 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
 .askimg{width:100%;max-height:300px;object-fit:cover;border-radius:6px}
 .askout{font-size:.95rem;line-height:1.45;background:var(--bg);border-radius:6px;padding:10px 12px}
 .idbox{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line2);padding-bottom:10px}
+
+/* ===== v30: app mòbil, verd oliva i crema ===== */
+:root{--bg:#F2EEE3;--panel:#FFFCF5;--ink:#1E2619;--muted:#555C4B;--line:#D8D1BE;--line2:#E8E2D2;--accent:#3D5A2C;--accent-ink:#FFFCF5;--ok:#3D5A2C;--danger:#9C3A1E;--sun:#D6A637;
+ --leaf:#E4E7D2;--chip:#E2E5CF;--goodbg:#E2E8D2;--goodink:#2C4020;--band:#2D3D24;--band2:#2D3D24;--bandink:#F5EFDE;
+ --display:"Fraunces",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121810;--panel:#1C2519;--ink:#EEE7D4;--muted:#B5B8A3;--line:#344030;--line2:#283223;--accent:#DCC88E;--accent-ink:#1B2015;--ok:#DCC88E;--danger:#F2967A;--sun:#E6BC4E;
+ --leaf:#27321F;--chip:#344030;--goodbg:#2B3524;--goodink:#EEE7D4;--band:#1A2416;--band2:#1A2416;--bandink:#EEE7D4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121810;--panel:#1C2519;--ink:#EEE7D4;--muted:#B5B8A3;--line:#344030;--line2:#283223;--accent:#DCC88E;--accent-ink:#1B2015;--ok:#DCC88E;--danger:#F2967A;--sun:#E6BC4E;
+ --leaf:#27321F;--chip:#344030;--goodbg:#2B3524;--goodink:#EEE7D4;--band:#1A2416;--band2:#1A2416;--bandink:#EEE7D4;color-scheme:dark}
+body{background:var(--bg)}
+.vh{background:var(--band)}
+.vh h1,.pname h1,h1,h2,h3{font-family:var(--display);letter-spacing:0}
+.vh h1{font-weight:600;font-size:2.4rem}
+.sec-h h2{font-family:var(--display);font-weight:600}
+.pname h1{font-weight:600}
+.tabbar{grid-template-columns:repeat(5,minmax(0,1fr));padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
+.tabbar button{font-size:.7rem;padding:6px 0;min-width:0}
+.tabbar button svg{padding:4px 12px}
+.tabbar button[aria-current="page"]{color:var(--ink)}
+.chip,.famchips .chip,.pill,.tab,.spc{min-height:44px}
+.libq{min-height:46px;font-size:1rem}
+/* Jardins */
+.jlist{display:flex;flex-direction:column;gap:10px}
+.jcard{display:flex;align-items:center;gap:4px;background:var(--panel);border-radius:12px;box-shadow:0 1px 0 var(--line);padding:8px}
+.jopen{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0;padding:0;min-height:72px}
+.jimg{width:104px;height:76px;border-radius:8px;overflow:hidden;background:var(--leaf);display:grid;place-items:center;flex-shrink:0;color:var(--muted)}
+.jimg img{width:100%;height:100%;object-fit:cover;display:block}.jimg svg{width:30px;height:30px}
+.jm{display:flex;flex-direction:column;gap:2px;min-width:0}.jm b{font-family:var(--display);font-size:1.25rem;font-weight:600;line-height:1.15}
+/* Herbari */
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hcard{position:relative;border:0;background:var(--panel);border-radius:12px;box-shadow:0 1px 0 var(--line);padding:6px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:var(--ink);cursor:pointer;min-width:0;text-align:center}
+.hpic{height:86px;width:100%;display:flex;align-items:flex-end;justify-content:center;background:var(--leaf);border-radius:8px;overflow:hidden}
+.hpic img{max-height:82px;max-width:92%;object-fit:contain;display:block}
+.hn{font-weight:700;font-size:.88rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;margin-top:4px}
+.hl{font-family:var(--mono);font-size:.6rem;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hok{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.72rem;display:grid;place-items:center;font-weight:700}
+/* Les meves plantes */
+.mprow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 2px 6px;margin:0 -2px}
+.mpc{position:relative;flex:0 0 116px}
+.mpo{width:100%;border:0;background:var(--panel);border-radius:12px;box-shadow:0 1px 0 var(--line);padding:6px 6px 8px;display:flex;flex-direction:column;gap:2px;align-items:center;font:inherit;color:var(--ink);cursor:pointer}
+.mpi{height:92px;width:100%;border-radius:8px;background:var(--leaf);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.mpi img{max-height:88px;max-width:92%;object-fit:contain;display:block}
+.mpn{font-weight:700;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:4px}
+.mps{font-family:var(--mono);font-size:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mpk{position:absolute;display:grid;place-items:center;font-weight:700;border-radius:50%}
+.mpk.ok{top:10px;right:10px;width:24px;height:24px;background:var(--accent);color:var(--accent-ink);font-size:.75rem}
+.mpk.add{top:0;right:0;width:44px;height:44px;border:0;background:transparent;cursor:pointer;color:var(--ink);font-size:1.25rem}
+.mpk.add::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:-1}
+.mpk.add{z-index:1}
+/* Fitxa */
+.ftag{align-self:flex-start;display:inline-block;background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:.82rem;margin-bottom:2px}
+.ftag.bad{background:var(--badbg);color:var(--badink)}
+.flines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--panel)}
+.flines li{display:flex;align-items:center;gap:12px;padding:10px 8px;border-top:1px solid var(--line2);font-size:.98rem}
+.flines li:first-child{border-top:0}
+.flines svg{width:22px;height:22px;flex-shrink:0;color:var(--accent)}
+.fk{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);width:66px;flex-shrink:0}
+.fv{flex:1;min-width:0}
+.sheet .care-hero{height:170px;flex-shrink:0}
+.sheet .flines{margin:2px 0 6px}
+/* Laboratori i Més */
+.labseg{display:flex;width:100%}#labCuts{display:flex;flex-direction:column;gap:18px}.labseg button{flex:1;min-height:46px}
+#v-lab #v-diag{max-width:none;margin:0;padding:0}
+#v-lab #v-diag>.vh{display:none}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mbtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;border:0;background:var(--panel);border-radius:12px;box-shadow:0 1px 0 var(--line);padding:12px 14px;min-height:64px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;font-size:1.4rem}
+.mbtn>span:first-child{display:flex;flex-direction:column;gap:2px;font-size:1rem}
+.mbtn b{font-family:var(--display);font-size:1.12rem;font-weight:600}
+.mesio h2{font-size:1.15rem;margin:0}
+/* Editor a pantalla completa */
+body.editing{overflow:hidden}
+body.editing .tabbar{display:none}
+body.editing .status{bottom:auto;top:calc(66px + env(safe-area-inset-top,0px))}
+#v-disseny.editor{position:fixed;inset:0;z-index:30;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;background:#10140E}
+#v-disseny.editor[hidden]{display:none!important}
+#v-disseny.editor>*{animation:none!important}
+.edtop{display:flex;align-items:center;gap:2px;padding:calc(4px + env(safe-area-inset-top,0px)) max(6px,env(safe-area-inset-right,0px)) 4px max(6px,env(safe-area-inset-left,0px));background:var(--band);color:var(--bandink)}
+.edtop .ib{color:var(--bandink)}
+.edname{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.edname b{font-family:var(--display);font-size:1.2rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.edname span{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.ib{min-width:44px;min-height:44px;border:0;background:transparent;border-radius:999px;display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0;flex-shrink:0}
+.ib svg{width:22px;height:22px}.ib:disabled{opacity:.35;cursor:default}
+.stage-box{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden}
+#v-disseny #stage{border-radius:4px;box-shadow:none}
+.drawer{background:var(--panel);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.28);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;flex-direction:column;max-height:54vh;flex-shrink:0}
+.dtabs{display:flex;gap:4px;padding:6px 8px;align-items:center}
+.drawer.open .dtabs{border-bottom:1px solid var(--line2)}
+.dtabs [data-dt]{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtabs [data-dt][aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.dtabs [data-dt][hidden]{display:none}
+.dgrip svg{transition:transform .2s}.drawer.open .dgrip svg{transform:rotate(180deg)}
+.drawer:not(.open) .dbody{display:none}
+.dbody{overflow-y:auto;padding:12px 12px 16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.dpane{display:flex;flex-direction:column;gap:12px}
+.dpane[hidden]{display:none!important}
+.dpane .lib,.dpane .tools,.dpane .sunsim,.dpane .recs{box-shadow:none;padding:0;background:transparent;border:0}
+.dpane .modes{flex-wrap:wrap}
+.drawer{align-items:stretch}.dbody,.dpane,.dpane>*,.dpane .lib>*{min-width:0;max-width:100%}
 </style>
 
 <section class="view" id="v-avui"></section>
 <section class="view" id="v-plantes" hidden></section>
-<section class="view" id="v-diag" hidden></section>
 
-<section class="view wrap" id="v-disseny" hidden>
-  <header class="vh">
-    <h1>Disseny</h1>
-    <div class="sub" id="spaceInfo"></div>
-  </header>
-  <div class="tabs" role="tablist" id="tabs"></div>
+<section class="view" id="v-jardins" hidden>
+  <header class="vh"><h1>Jardins</h1><div class="sub" id="jCount"></div></header>
+  <div class="tabs" role="tablist" id="tabs" hidden></div>
   <div class="spform" id="spForm" hidden></div>
-  <div class="row">
-    <span class="btn primary pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de l'espai<input type="file" id="camIn" accept="image/*" capture="environment" aria-label="Fes una foto de l'espai"></span>
-    <span class="btn pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Galeria<input type="file" id="galIn" accept="image/*" aria-label="Tria una foto de l'espai de la galeria"></span>
-  </div>
-  <div class="modes" id="modes">
-    <button class="btn" type="button" data-mode="sun" aria-pressed="false">Zones de sol</button>
-    <button class="btn" type="button" data-mode="measure" aria-pressed="false">Mides reals</button>
-    <button class="btn" type="button" data-mode="clone" aria-pressed="false">Esborra de la foto</button>
-  </div>
-  <div class="note" id="note" hidden></div>
-  <div class="row undorow"><button class="btn" type="button" id="undoB" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfés</button><button class="btn" type="button" id="redoB" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Refés</button></div>
-  <div class="stage-box"><div id="stage"></div></div>
-  <div class="tools" id="tools"></div>
-  <div class="lib">
-    <div class="chips" id="chips"></div>
-    <div class="filterbar">
-      <div class="row" id="addBar"></div>
-      <label class="sub" for="libFilter">Mostra <select id="libFilter"><option value="all">Tot</option><option value="free">Sense col·locar</option><option value="buy">Per comprar</option></select></label>
-    </div>
-    <div id="famBar" hidden><input class="libq" id="libQ" type="search" placeholder="Busca a la biblioteca" aria-label="Busca a la biblioteca"><div class="famchips" id="famChips" role="group" aria-label="Famílies"></div></div>
-    <div class="lib-row grid" id="libRow"></div>
-    <details class="more"><summary>Importa i exporta</summary>
+  <div class="jlist" id="jList"></div>
+  <div class="shop" id="shop" hidden></div>
+</section>
+
+<section class="view" id="v-herbari" hidden>
+  <header class="vh"><h1>Herbari</h1><div class="sub" id="hCount"></div></header>
+  <input class="libq" id="hQ" type="search" placeholder="Busca: romaní, potus, cua de burro…" aria-label="Busca a l'herbari">
+  <div class="famchips" id="hFam" role="group" aria-label="Famílies"></div>
+  <div class="hgrid" id="hGrid"></div>
+  <span class="bigbtn ghost pickbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Afegeix una planta teva<input type="file" id="hCam" accept="image/*" capture="environment" aria-label="Fes una foto d'una planta per afegir-la a l'herbari"></span>
+</section>
+
+<section class="view" id="v-lab" hidden>
+  <header class="vh"><h1>Laboratori</h1><div class="sub">Esqueixos i salut</div></header>
+  <div class="seg labseg" id="labSeg" role="group" aria-label="Apartat"><button type="button" data-lt="cuts" aria-pressed="true">Esqueixos</button><button type="button" data-lt="diag" aria-pressed="false">Què li passa?</button></div>
+  <div id="labCuts"></div>
+  <section class="view" id="v-diag" hidden></section>
+</section>
+
+<section class="view" id="v-mes" hidden>
+  <header class="vh"><h1>Més</h1><div class="sub">Ajustos i còpies</div></header>
+  <div class="mlist" id="mesTop"></div>
+  <div class="card mesio">
+    <h2>Còpia de seguretat i biblioteca</h2>
       <div class="row"><span class="btn pick">Importa retalls (PNG)<input type="file" id="impPng" accept="image/png,image/webp,image/*" multiple aria-label="Importa imatges amb el fons transparent"></span>
       <button class="btn" type="button" id="expPack">Exporta la biblioteca</button>
       <button class="btn" type="button" id="bkOut">Còpia de seguretat de tot</button>
@@ -529,23 +626,66 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
       <div class="sub">Els PNG amb el fons transparent entren directes a la categoria on ets. Les fotos amb fons s'obren per retallar-les. Si les treus d'internet, comprova que en pots fer ús.</div>
       <div class="sub">La còpia de seguretat inclou els espais amb les fotos, les plantes, els regs i el diari. Serveix per passar Verdeja a un altre mòbil o a la versió instal·lada. Restaurar-la substitueix el que hi ha ara.</div>
       <div class="sub" id="seedCred"></div>
-    </details>
+    
   </div>
-  <div class="shop" id="shop" hidden></div>
-  <div class="sunsim" id="sunSim"></div>
-  <div class="recs" id="recs"></div>
-  <div class="row">
+</section>
+
+<section class="view editor" id="v-disseny" hidden>
+  <div class="edtop">
+    <button class="ib" type="button" data-edback aria-label="Torna a Jardins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="edname"><b id="edName"></b><span id="spaceInfo"></span></div>
+    <button class="ib" type="button" id="undoB" disabled aria-label="Desfés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="ib" type="button" id="redoB" disabled aria-label="Refés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  </div>
+  <div class="stage-box" id="stageBox"><div id="stage"></div></div>
+  <div class="drawer" id="drawer">
+    <div class="dtabs" role="tablist" aria-label="Calaix d'eines">
+      <button type="button" role="tab" data-dt="add" aria-selected="false">Afegir</button>
+      <button type="button" role="tab" data-dt="tools" aria-selected="false">Eines</button>
+      <button type="button" role="tab" data-dt="sel" id="dtSel" aria-selected="false" hidden>Planta</button>
+      <button type="button" class="ib dgrip" data-dtoggle aria-label="Obre o plega el calaix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    </div>
+    <div class="dbody">
+      <div class="dpane" data-dpane="add" hidden><div class="lib">
+    <div class="chips" id="chips"></div>
+    <div class="filterbar">
+      <div class="row" id="addBar"></div>
+      <label class="sub" for="libFilter">Mostra <select id="libFilter"><option value="all">Tot</option><option value="free">Sense col·locar</option><option value="buy">Per comprar</option></select></label>
+    </div>
+    <div id="famBar" hidden><input class="libq" id="libQ" type="search" placeholder="Busca a la biblioteca" aria-label="Busca a la biblioteca"><div class="famchips" id="famChips" role="group" aria-label="Famílies"></div></div>
+    <div class="lib-row grid" id="libRow"></div>
+      </div></div>
+      <div class="dpane" data-dpane="tools" hidden>
+        <div class="note" id="note" hidden></div>
+        <div class="row">
+    <span class="btn primary pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de l'espai<input type="file" id="camIn" accept="image/*" capture="environment" aria-label="Fes una foto de l'espai"></span>
+    <span class="btn pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Galeria<input type="file" id="galIn" accept="image/*" aria-label="Tria una foto de l'espai de la galeria"></span>
+  </div>
+        <div class="modes" id="modes">
+    <button class="btn" type="button" data-mode="sun" aria-pressed="false">Zones de sol</button>
+    <button class="btn" type="button" data-mode="measure" aria-pressed="false">Mides reals</button>
+    <button class="btn" type="button" data-mode="clone" aria-pressed="false">Esborra de la foto</button>
+  </div>
+        <div class="sunsim" id="sunSim"></div>
+        <div class="recs" id="recs"></div>
+        <div class="row">
     <button class="btn primary" id="exportBtn" type="button">Desa com a imatge</button>
     <button class="btn warn" id="clearBtn" type="button">Buida l'espai</button>
+  </div>
+      </div>
+      <div class="dpane" data-dpane="sel" hidden><div class="tools" id="tools"></div></div>
+    </div>
   </div>
 </section>
 
 <div class="status" id="status" role="status" aria-live="polite"></div>
 
 <nav class="tabbar" id="tabbar" aria-label="Seccions">
-  <button type="button" data-v="avui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>Avui</button>
-  <button type="button" data-v="disseny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Disseny</button>
-  <button type="button" data-v="diag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Què li passa?</button>
+  <button type="button" data-v="avui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>Avui</button>
+  <button type="button" data-v="jardins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c-4 0-7-3-7-7 4 0 7 3 7 7z"/><path d="M12 14c4 0 7-3 7-7-4 0-7 3-7 7z"/><path d="M5 21h14"/></svg>Jardins</button>
+  <button type="button" data-v="herbari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M12 16V9"/><path d="M12 12c-2 0-3-1.5-3-3.5 2 0 3 1.5 3 3.5zM12 13c2 0 3-1.5 3-3.5-2 0-3 1.5-3 3.5z"/></svg>Herbari</button>
+  <button type="button" data-v="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>Laboratori</button>
+  <button type="button" data-v="mes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Més</button>
 </nav>
 
 <div id="out" class="overlay" hidden>
@@ -1038,10 +1178,10 @@ function renderSpForm(){const f=$('spForm');if(!spForm){f.hidden=true;f.innerHTM
  <label class="field" for="spName">Nom<input id="spName" type="text" maxlength="30" value="${esc(s.n)}" placeholder="Ex.: Terrassa dels pares"></label>
  <label class="check" for="spExt"><input type="checkbox" id="spExt" ${s.ext?'checked':''}>És exterior (balcó, terrassa, pati)</label>
  ${spForm.edit&&spForm.armed?(()=>{const S=st.spaces[spForm.edit];const n=S.items.length;const pl=S.items.filter(o=>{const d=def(o.t);return d&&d.cat==='p'&&!d.buy;}).length;return `<div class="spwarn">S'esborrarà ${esc(s.n)} amb la seva foto${n?`, ${n} ${plural(n,'cosa col·locada','coses col·locades')}`:''}${pl?` i el registre de reg i el diari de ${pl} ${plural(pl,'planta','plantes')}`:''}. No es pot desfer. Les coses de la teva biblioteca no s'esborren.</div>`;})():''}<div class="row"><button class="btn primary" type="button" data-sf="save">Desa</button><button class="btn" type="button" data-sf="cancel">Cancel·la</button>${spForm.edit&&st.spaceList.length>1?`<button class="btn warn" type="button" data-sf="del">${spForm.armed?'Toca de nou per esborrar':'Esborra l\'espai'}</button>`:''}</div>`;}
-function fitStage(){const img=new Image();img.onload=()=>{ratio=img.naturalWidth/img.naturalHeight;ratioReady=true;stage.style.aspectRatio=ratio;stage.style.width=`min(100%, calc(62vh * ${ratio}))`;setupSun();renderStage();};img.src=bgSrc();}
+function fitStage(){const img=new Image();img.onload=()=>{ratio=img.naturalWidth/img.naturalHeight;ratioReady=true;stage.style.aspectRatio=ratio;stage.style.width=`min(100%, calc(var(--stageH,62vh) * ${ratio}))`;setupSun();renderStage();};img.src=bgSrc();}
 function place(el,o){el.style.left=o.x*100+'%';el.style.top=o.y*100+'%';el.style.width=o.s*100+'%';el.style.transform=`translate(-50%,-50%) rotate(${o.r}deg) scaleX(${o.f?-1:1})`;}
 function renderStage(){stage.innerHTML=`<img class="bg" alt="" src="${bgSrc()}">`;stage.appendChild(sunCv);
- if(!sp().photo&&!sp().items.length)stage.insertAdjacentHTML('beforeend','<div class="stage-empty">Fes una foto de l\'espai amb el botó de dalt</div>');
+ if(!sp().photo&&!sp().items.length)stage.insertAdjacentHTML('beforeend','<div class="stage-empty">Fes una foto de l\'espai: obre Eines i toca «Foto de l\'espai»</div>');
  if(mode==='clone'&&editCv){stage.appendChild(editCv);if(cloneSrc){const mk=document.createElement('div');mk.id='cloneMk';stage.appendChild(mk);posMk(cloneSrc);}}
  sp().items.forEach((o,i)=>{const d=document.createElement('div');d.className='item'+(o.id===sel?' sel':'');d.dataset.id=o.id;d.style.zIndex=i+1;d.innerHTML=itemInner(o);place(d,o);stage.appendChild(d);});
  if(mode==='measure'||((sp().refs||[]).length&&mode!=='clone'&&false))drawRefs();
@@ -1151,8 +1291,8 @@ function renderRecs(){if(view!=='disseny')return;const out=isExt(st.cur);let h=`
   if(list.length)h+=`<div class="grp"><h4>${label}</h4><div class="spcs">${list.map(([k,s])=>`<button class="spc" type="button" data-sp="${k}">${s.n}</button>`).join('')}</div></div>`;});
  h+=`<div class="sub">Toca una planta per veure'n la fitxa. Si te l'agrada, fes-li una foto al viver i prova-la aquí abans de comprar-la.</div><button class="btn" type="button" data-explore="1">Explora totes les plantes (${Object.keys(SP).filter(k=>SP[k].f!=='aig').length})</button></details>`;$('recs').innerHTML=h;}
 $('recs').onclick=e=>{const b=e.target.closest('[data-sp]');if(b){openCare(b.dataset.sp);return;}if(e.target.closest('[data-explore]'))openSpPick({browse:true,onPick:k=>openCare(k)});};
-function openCare(k){const s=SP[k];if(!s)return;const own=mine.find(p=>p.sp===k&&p.cat==='p');const other=warm()?['Tardor-hivern',s.regF]:['Primavera-estiu',s.regC];
- $('careSheet').innerHTML=`<h2>${s.n}</h2><div class="lat">${s.lat}${s.alt?' · '+esc(s.alt):''}</div>${s.u?'<div class="light bad">Dades orientatives: és una planta delicada o variable, comprova-les amb el viver.</div>':''}${s.bon?'<div class="light good">Bona per fer bonsai.</div>':''}
+function openCare(k,mm){const s=SP[k];if(!s)return;const own=mm||mine.find(p=>p.sp===k&&p.cat==='p');const other=warm()?['Tardor-hivern',s.regF]:['Primavera-estiu',s.regC];
+ $('careSheet').innerHTML=`${own&&own.img?`<div class="hero care-hero"><img src="${own.img}" alt=""></div>`:''}<h2>${own&&own.n&&own.n!==s.n?esc(own.n):s.n}</h2><div class="lat">${s.lat}${s.alt?' · '+esc(s.alt):''}</div>${fitxaHTML(s,{need:s.need,iv:baseIv(k),cm:own?+own.cm||0:0,w:own&&own.w,h:own&&own.h})}${s.u?'<div class="light bad">Dades orientatives: és una planta delicada o variable, comprova-les amb el viver.</div>':''}${s.bon?'<div class="light good">Bona per fer bonsai.</div>':''}
  <dl class="facts"><dt>Llum</dt><dd>${NEEDTXT[s.need]}</dd><dt>Reg ara</dt><dd>${regNow(s)} <span class="need">(${SEASON()})</span></dd><dt>${other[0]}</dt><dd>${other[1]}</dd>
  <dt>Substrat</dt><dd>${s.sub}</dd><dt>Exterior</dt><dd>${extTxt(s.ext)}</dd><dt>Mascotes</dt><dd>${s.tox===null?(s.f==='gen'?'Depèn de l\'espècie':'No ho tenim confirmat: si tens mascotes, pregunta-ho al viver'):s.tox?'Tòxica per a gats i gossos si la mosseguen':'No és tòxica per a gats i gossos'}</dd></dl>
  <h3>Consells</h3><ul>${s.tips.map(t=>`<li>${t}</li>`).join('')}<li>Abans de regar, enfonsa un dit 2-3 cm a la terra: si encara està humida, espera.</li></ul>
@@ -1201,13 +1341,13 @@ $('tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;
  if(b.dataset.sedit){spForm={edit:st.cur};renderSpForm();return;}
  setMode(null);st.cur=b.dataset.k;sel=null;spForm=null;save();all();};
 $('spForm').onclick=e=>{const b=e.target.closest('[data-sf]');if(!b)return;const a=b.dataset.sf;
- if(a==='cancel'){spForm=null;renderSpForm();return;}
+ if(a==='cancel'){spForm=null;renderSpForm();if(view==='jardins')renderJardins();return;}
  if(a==='del'){if(!spForm.armed){spForm.armed=1;renderSpForm();setTimeout(()=>{if(spForm&&spForm.armed){spForm.armed=0;renderSpForm();}},6000);return;}
-  const k=spForm.edit;Object.values(st.spaces[k].items).forEach(o=>{delete st.care[o.id];delete st.proj[o.id];delete st.trt[o.id];});st.spaceList=st.spaceList.filter(s=>s.k!==k);delete st.spaces[k];st.cur=st.spaceList[0].k;spForm=null;syncSpaces();save();all();say('Espai esborrat');return;}
+  const k=spForm.edit;Object.values(st.spaces[k].items).forEach(o=>{delete st.care[o.id];delete st.proj[o.id];delete st.trt[o.id];});st.spaceList=st.spaceList.filter(s=>s.k!==k);delete st.spaces[k];st.cur=st.spaceList[0].k;spForm=null;syncSpaces();save();all();if(view==='jardins')renderJardins();say('Espai esborrat');return;}
  const name=$('spName').value.trim().slice(0,30);if(!name){say('Posa-li un nom a l\'espai.');$('spName').focus();return;}const ext=$('spExt').checked;
  if(spForm.edit){const s=st.spaceList.find(x=>x.k===spForm.edit);s.n=name;s.ext=ext;}
  else{const k='e'+uid();st.spaceList.push({k,n:name,ext});st.spaces[k]={photo:null,items:[],refs:[]};st.cur=k;sel=null;}
- spForm=null;syncSpaces();save();all();};
+ spForm=null;syncSpaces();save();all();if(view==='jardins')renderJardins();};
 $('modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;setMode(mode===b.dataset.mode?null:b.dataset.mode);};
 function setMode(m){if(mode==='clone'&&m!=='clone'){editCv=null;cloneSrc=null;cloneUndo=[];}
  if(m==='clone'&&!sp().photo){say('Primer fes una foto de l\'espai.');m=null;}
@@ -1383,7 +1523,7 @@ $('cutSave').onclick=()=>{if(maskEmpty()){say('Encara no has retallat res. Resse
  const m={id:'u'+uid(),n:($('cutName').value.trim()||fallback).slice(0,30),cat:cutCat,sp:spk,need:cutCat==='p'?cutNeedV:null,w:o.width,h:o.height,img,cm:cm>0?cm:0,
   buy:cutOwn==='comprar'?{price:pr>0?Math.round(pr*100)/100:0,shop:$('cutShop').value.trim().slice(0,30)}:null};
  snap();mine.push(m);if(!saveMine()){mine.pop();return;}
- $('cut').hidden=true;cutSrc=null;cat=m.cat;libFilter='all';if(view!=='disseny')go('disseny');setMode(null);
+ $('cut').hidden=true;cutSrc=null;cat=m.cat;libFilter='all';if(view==='herbari'){renderHerbari();say('Afegida a l\'herbari');nextInQueue();return;}if(view!=='disseny')go('disseny');setMode(null);
  const ob=it(m.id,.5,.6);sp().items.push(ob);sel=ob.id;save();renderStage();renderTools();renderLib();renderShop();updateBadge();
  say(m.buy?'Desada com a "per comprar". Prova-la al teu espai.':'Afegida a la teva biblioteca');nextInQueue();};
 
@@ -1469,20 +1609,34 @@ const PIC={sol:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="
  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'};
 const NEEDS={sol:'sol',semi:'semi',ombra:'ombra'};
 function pics(p,s){let h='';if(p.d.need)h+=`<span>${PIC[p.d.need]}${NEEDS[p.d.need]}</span>`;h+=`<span>${PIC.drop}${s.iv} d</span>`;if(!s.never&&s.left<0)h+=`<span class="late">+${-s.left} d</span>`;return `<span class="pics">${h}</span>`;}
-function picGrid(p,spc,s){const ext=spc?spc.ext:null;
- return `<div class="picgrid">${p.d.need?`<div>${PIC[p.d.need]}${NEED[p.d.need]}</div>`:''}<div>${PIC.drop}cada ${s.iv} d</div>${ext!==null?`<div>${ext===0?PIC.int+'interior':PIC.ext+(ext===1?'arrecerada':'exterior')}</div>`:''}${spc&&spc.tox!==null?(spc.tox?`<div class="bad">${PIC.tox}tòxica</div>`:`<div>${PIC.ok}no tòxica</div>`):''}</div>`;}
+function picGrid(p,spc,s){return fitxaHTML(spc,{need:p.d.need,iv:s.iv,cm:p.d.cm,w:p.d.w,h:p.d.h});}
+const FICO={cold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M4.9 17.5l14.2-11M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>',size:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>',flower:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="2.5"/><path d="M12 6.5C12 3 9 3 9 5.5S12 6.5 12 6.5zM12 6.5C12 3 15 3 15 5.5S12 6.5 12 6.5zM9.5 9C6 9 6 12 8.5 12S9.5 9 9.5 9zM14.5 9C18 9 18 12 15.5 12S14.5 9 14.5 9zM12 11.5V21M12 17c-2.5 0-4-1.5-4-3.5 2 0 4 1.5 4 3.5z"/></svg>'};
+function fitxaTag(spc){if(!spc)return '';if(spc.tox)return '<span class="ftag bad">Tòxica per a mascotes</span>';if(spc.u)return '<span class="ftag">Delicada</span>';if(spc.ext===2)return '<span class="ftag">Resistent</span>';if(spc.i&&spc.i[1]>=10)return '<span class="ftag">Poc reg</span>';return '';}
+function fitxaHTML(spc,o){const L=[];const need=o.need||(spc&&spc.need);
+ if(need&&NEED[need])L.push([PIC[need]||'','Llum',NEED[need]]);
+ if(o.iv)L.push([PIC.drop,'Reg',`Cada ${o.iv} dies (${SEASON()})`]);
+ if(spc&&spc.ext!=null&&spc.ext>=0&&spc.ext<=2)L.push([FICO.cold,'Fred',['No vol fred: dins de casa','Fora, però arrecerada del fred fort','Aguanta fora tot l\'any'][spc.ext]]);
+ if(o.cm>0)L.push([FICO.size,'Mida',o.w&&o.h?`${Math.round(o.cm)} × ${Math.round(o.cm*o.h/o.w)} cm`:`${Math.round(o.cm)} cm d'amplada`]);
+ if(spc&&spc.flor)L.push([FICO.flower,'Floració',spc.flor]);
+ return `${fitxaTag(spc)}<ul class="flines">${L.map(([i,k,v])=>`<li>${i}<span class="fk">${k}</span><span class="fv">${esc(v)}</span></li>`).join('')}</ul>`;}
 
 let diary={};try{diary=JSON.parse(localStorage.getItem(DKEY))||{}}catch(e){}
 function saveDiary(){try{localStorage.setItem(DKEY,JSON.stringify(diary,lean));syncImages();return true}catch(e){say('No queda espai per a més fotos en aquest navegador. Esborra\'n alguna del diari.');return false}}
 
 let view='avui',plantId=null,pendingDiary=null,delDiary=null,diagPlant=null,diagSym=null;
-try{const v=localStorage.getItem('raconsVerds.view');if(['avui','disseny','plantes','diag'].includes(v))view=v;}catch(e){}
-function go(v,opts={}){if(view==='disseny'&&v!=='disseny'&&mode)setMode(null);view=v;if(!opts.plant)plantId=null;
- ['avui','disseny','plantes','diag'].forEach(k=>{$('v-'+k).hidden=k!==v;});
- $('tabbar').querySelectorAll('button').forEach(b=>{if(b.dataset.v===(v==='plantes'?'avui':v))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+try{const v=localStorage.getItem('raconsVerds.view');const V0={diag:'lab',disseny:'jardins',plantes:'avui'};if(V0[v])view=V0[v];else if(['avui','jardins','herbari','lab','mes'].includes(v))view=v;}catch(e){}
+let labTab='cuts',backV='avui';const TABV={avui:'avui',jardins:'jardins',herbari:'herbari',lab:'lab',mes:'mes',disseny:'jardins'};
+function go(v,opts={}){if(v==='diag'){labTab='diag';v='lab';}
+ if(view==='disseny'&&v!=='disseny'&&mode)setMode(null);
+ if(v==='plantes'&&view!=='plantes')backV=view;
+ view=v;if(!opts.plant)plantId=null;
+ ['avui','jardins','herbari','lab','mes','disseny','plantes'].forEach(k=>{$('v-'+k).hidden=k!==v;});
+ document.body.classList.toggle('editing',v==='disseny');
+ const curT=v==='plantes'?(TABV[backV]||'avui'):TABV[v];
+ $('tabbar').querySelectorAll('button').forEach(b=>{if(b.dataset.v===curT)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  try{localStorage.setItem('raconsVerds.view',v)}catch(e){}
  render();if(!opts.noScroll)window.scrollTo(0,0);}
-function render(){if(view==='avui')renderAvui();else if(view==='disseny')all();else if(view==='plantes')renderPlantes();else renderDiag();updateBadge();}
+function render(){if(view==='avui')renderAvui();else if(view==='disseny'){all();edOpen();}else if(view==='plantes')renderPlantes();else if(view==='jardins')renderJardins();else if(view==='herbari')renderHerbari();else if(view==='lab')renderLab();else if(view==='mes')renderMes();updateBadge();}
 $('tabbar').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v);};
 function updateBadge(){const n=allPlants().filter(p=>{const s=status(p);return s.never||s.left<=0;}).length;const b=$('tabbar').querySelector('[data-v="avui"]');let d=b.querySelector('.dot');
  if(n){if(!d){d=document.createElement('span');d.className='dot';b.appendChild(d);}d.textContent=n;}else if(d)d.remove();}
@@ -1738,7 +1892,7 @@ function makeKid(p,type){const S=st.spaces[p.space];let t=p.o.t;
  if(type==='esq'){const m={id:'p'+uid(),n:'Esqueix de '+p.d.n.toLowerCase(),cat:'p',sp:'esqueix',need:p.d.need,w:p.d.w,h:p.d.h,img:p.d.img,cm:0,buy:null,from:p.d.sp||''};mine.push(m);if(!saveMine()){mine.pop();return;}t=m.id;}
  const o=it(t,Math.min(.92,p.o.x+.08),p.o.y);o.s=type==='esq'?Math.max(.06,p.o.s*.45):Math.max(.06,p.o.s*.8);o.auto=false;S.items.push(o);
  const n=kidsOf(p.o.id).filter(q=>isCut(q)===(type==='esq')).length+1,c=careOf(o.id);c.mom=p.o.id;c.nw=0;c.nick=type==='esq'?`Esqueix ${n} de ${pName(p).toLowerCase()}`:`${pName(p)} ${n+1}`;
- save();shareSync();say(type==='esq'?'Esqueix afegit al mateix espai':'Divisió afegida al mateix espai: col·loca-la a Disseny');}
+ save();shareSync();say(type==='esq'?'Esqueix afegit al mateix espai':'Divisió afegida al mateix espai: col·loca-la a Jardins');}
 
 /* ---------- 5. Feines de temporada ---------- */
 const CYC={
@@ -1928,7 +2082,7 @@ function renderAvui(){loadWx();const t=TODAY(),[y,m,dd]=t.split('-').map(Number)
  h+=wxNote();
  if(ps.length&&!st.calDone)h+=`<div class="calcard"><b>Que no se t'oblidi</b><p>Afegeix un avís diari al calendari del mòbil per mirar què toca regar. Es fa en un toc.</p><div class="row"><a class="btn primary" href="${gcalLink('Mira les plantes (Verdeja)','Obre Verdeja per veure què toca regar avui.',addDays(TODAY(),1),1,true)}" target="_blank" rel="noopener" data-caldone="1">Afegeix l'avís</a><button class="btn" type="button" data-caldone="1">Ara no</button></div></div>`;
  h+=`<div class="alert tip">${ICON.leaf}<div><b>${MONTHS[m-1]}</b>${MTIPS[m-1]}${zoneTip(m-1)?' '+zoneTip(m-1):''}</div></div>`;
- if(!ps.length){if(!(DB&&!isOwn&&casa&&casa.list&&casa.list.length))h+=`<div class="empty-card"><b>Encara no tens plantes</b>Fes una foto a les teves plantes a Disseny, retalla-les i col·loca-les als teus espais. Aquí veuràs quan toca regar-les.<button class="bigbtn" type="button" data-goto="disseny">Ves a Disseny</button></div>`;}
+ if(!ps.length){if(!(DB&&!isOwn&&casa&&casa.list&&casa.list.length))h+=`<div class="empty-card"><b>Encara no tens plantes</b>Fes una foto del teu espai a Jardins i col·loca-hi les teves plantes, o retalla les teves a l'Herbari. Aquí veuràs quan toca regar-les.<button class="bigbtn" type="button" data-goto="jardins">Ves a Jardins</button></div>`;}
  else{
  h+=`<div class="sec"><div class="sec-h"><h2>Toca regar</h2><span>${due.length?`${due.length} ${plural(due.length,'planta','plantes')}`:''}</span></div>`;
  if(!due.length)h+=`<div class="empty-card"><b>Tot al dia</b>Cap planta necessita aigua avui.</div>`;
@@ -1938,18 +2092,20 @@ function renderAvui(){loadWx();const t=TODAY(),[y,m,dd]=t.split('-').map(Number)
  h+=`</div>`;
  if(doneToday.length)h+=`<div class="sec"><div class="sec-h"><h2>Regades avui</h2></div><div class="plist">${doneToday.map(({p})=>`<div class="prow done"><button class="open" type="button" data-plant="${p.o.id}">${thumb(p)}<span class="pm"><span class="nm">${esc(pName(p))}</span><span class="sb">${whoTxt((careOf(p.o.id).wb||{})[TODAY()])?'Regada'+whoTxt((careOf(p.o.id).wb||{})[TODAY()])+' · ':''}La propera: d'aquí ${interval(p)} dies</span></span></button><button class="wbtn ghost" type="button" data-unwater="${p.o.id}">Desfés</button></div>`).join('')}</div></div>`;
  h+=trtAvuiHTML()+newAvuiHTML()+cycAvuiHTML();
- if(cuts.length)h+=`<div class="sec"><div class="sec-h"><h2>Esqueixos en aigua</h2></div>${cuts.map(({p,s})=>{const day=Math.max(0,diffDays(p.o.c||TODAY(),TODAY()));const pct=Math.min(100,Math.round(day/21*100));const change=s.never||s.left<=0;
+ const cutsDue=cuts.filter(x=>x.s.never||x.s.left<=0);if(cutsDue.length)h+=`<div class="sec"><div class="sec-h"><h2>Esqueixos: canvia l'aigua</h2><span>${cutsDue.length}</span></div>${cutsDue.map(({p,s})=>{const day=Math.max(0,diffDays(p.o.c||TODAY(),TODAY()));const pct=Math.min(100,Math.round(day/21*100));const change=s.never||s.left<=0;
   return `<div class="card"><button class="open" type="button" data-plant="${p.o.id}" style="min-height:0"><span class="pm" style="flex:1"><span class="nm">${esc(pName(p))} · ${esc(p.spaceName)}</span><span class="sb">Dia ${day} de ~21 per arrelar</span></span></button>
   <div class="bar"><i style="width:${pct}%"></i></div><div class="sub">${day>=21?'Si les arrels fan 3-5 cm, ja la pots passar a terra.':change?'Toca canviar-li l\'aigua.':`Aigua canviada ${agoTxt(s,true)}.`}</div>
   ${change?`<button class="wbtn" type="button" data-water="${p.o.id}">Aigua canviada</button>`:''}</div>`;}).join('')}</div>`;}
  h+=casaHTML();
  h+=projAvuiHTML();
  h+=humAvuiHTML();
- if(ps.length)h+=allPlantsHTML();
- if(ps.length&&!st.trip)h+=`<div class="card"><div class="due"><div><div class="k">Vacances</div><div class="v">Te'n vas uns dies?</div></div></div><div class="sub">Et dic quines plantes aguanten soles, com preparar-les i et faig el calendari per a qui les cuidi.</div><button class="bigbtn ghost" type="button" data-trip>Prepara les plantes</button></div>`;
- if(buys.length){const tot=buys.reduce((s,x)=>s+(+x.buy.price||0),0);h+=`<div class="card"><div class="due"><div><div class="k">Llista de la compra</div><div class="v">${buys.length} ${plural(buys.length,'cosa','coses')}</div></div><div class="r">${eur(tot)}</div></div><button class="bigbtn ghost" type="button" data-goto="disseny">Mira-la a Disseny</button></div>`;}
+ h+=myPlantsHTML();
+
+
  $('v-avui').innerHTML=h;}
 $('v-avui').onclick=e=>{const T=e.target;let b;
+ if(b=T.closest('[data-real2]')){const id=b.dataset.real2;Object.values(st.spaces).forEach(S=>S.items.forEach(o=>{if(o.id===id)o.prop=false;}));save();say('Afegida a les teves plantes: ara compta per al reg');renderAvui();updateBadge();return;}
+ if(b=T.closest('[data-propopen]')){setMode(null);st.cur=b.dataset.sp;sel=b.dataset.propopen;save();go('disseny');return;}
  if(b=T.closest('[data-wet]')){snooze(b.dataset.wet);renderAvui();updateBadge();return;}
  if(b=T.closest('[data-trtav]')){doTrt(b.dataset.trtav);renderAvui();return;}
  if(b=T.closest('[data-fed]')){fed(b.dataset.fed);renderAvui();return;}
@@ -1982,7 +2138,7 @@ function renderPlantes(){if(!(plantId&&findPlant(plantId))){plantId=null;go('avu
 function renderPlant(p){const s=status(p),spc=SP[p.d.sp],L=lightP(p),cut=isCut(p),c=careOf(p.o.id),t=TODAY();
  const wset=new Set(c.w);let strip='';for(let i=29;i>=0;i--){const d=addDays(t,-i);strip+=`<span class="${wset.has(d)?'on':''}${i===0?' today':''}" title="${fmtDate(d)}"></span>`;}
  const entries=(diary[p.o.id]||[]).slice().reverse();const pd=p.o.pot?def(p.o.pot.t):null;
- let h=`<button class="back" type="button" data-back>${ICON.back}Avui</button>
+ let h=`<button class="back" type="button" data-back>${ICON.back}Torna</button>
  <div class="hero"><img src="${p.d.img}" alt="${esc(pName(p))}"></div>
  <div class="pname"><h1>${esc(pName(p))}</h1><div class="lat">${spc?spc.lat+' · ':''}${esc(p.spaceName)}${pd?' · test: '+esc(pd.n):''}</div></div>
  ${picGrid(p,spc,s)}
@@ -2017,7 +2173,7 @@ function renderPlant(p){const s=status(p),spc=SP[p.d.sp],L=lightP(p),cut=isCut(p
  wireProj(p);const cr=$('cmpR');if(cr)cr.oninput=e=>{$('cmpNew').style.clipPath=`inset(0 0 0 ${e.target.value}%)`;};
  const di=$('dIn');if(di)di.onchange=e=>{readImage(e.target.files[0],640,cv=>{pendingDiary=toWebp(cv,400000,.75);renderPlantes();const n=$('dNote');if(n)n.focus();});e.target.value='';};}
 $('v-plantes').onclick=e=>{const T=e.target;
- if(T.closest('[data-back]')){plantId=null;go('avui');return;}
+ if(T.closest('[data-back]')){plantId=null;go(backV&&backV!=='plantes'?backV:'avui');return;}
  let b;
  if(b=T.closest('[data-wet]')){snooze(b.dataset.wet);renderPlantes();updateBadge();return;}
  if(b=T.closest('[data-learn]')){careOf(plantId).iv=+b.dataset.learn;save();shareSync();renderPlantes();updateBadge();say('Fet: aquest és el seu ritme');return;}
@@ -2056,7 +2212,7 @@ const SYM=[['grogues','Fulles grogues'],['marrons','Puntes marrons'],['taques','
 const CAUSE={
  aigua:{t:'Massa aigua',f:'Si 2-3 dies després de regar la terra encara és humida, és això. Deixa assecar els 3-4 cm de dalt abans del proper reg, buida el plat i comprova que el test té forats.'},
  set:{t:'Set',f:'Si la terra està seca i el test pesa poc, rega a fons fins que l\'aigua surti per baix. Si torna a passar aviat, potser el test és petit.'},
- llum:{t:'Falta de llum',f:'Acosta-la a la llum. A Disseny pots marcar on toca el sol: si vol sol directe, posa-la a la zona groga; si no, al costat.'},
+ llum:{t:'Falta de llum',f:'Acosta-la a la llum. A Jardins, dins de cada espai (Eines › Zones de sol), pots marcar on toca el sol: si vol sol directe, posa-la a la zona groga; si no, al costat.'},
  sol:{t:'Cremada de sol',f:'Taques clares o marrons a la cara que mira el sol. Treu-la del sol directe. Les fulles cremades no es recuperen, però les noves sortiran bé.'},
  vella:{t:'Fulla vella',f:'Si només és alguna fulla de baix i en surten de noves, és el cicle normal. Talla-la arran de tija.',normal:1},
  aire:{t:'Aire sec o calor',f:'Polvoritza les fulles al matí o posa el test sobre un plat amb pedres i aigua. Allunya-la de radiadors i de l\'aire condicionat.'},
@@ -2125,6 +2281,68 @@ const SEED8CR=[["Ficus lira", "Morrisjm", "CC BY-SA 3.0", "https://commons.wikim
 /* Les fotos de mostra ja són dins la pàgina: no es desen al mòbil, només una referència */
 const SEEDBY={};[...SEED1,...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8].forEach((x,i)=>{x.seed='s'+i;SEEDIMG.set(x.img,x.seed);SEEDBY[x.seed]=x.img;});
 function tagSeeds(){mine.forEach(m=>{if(!m.img&&m.seed&&SEEDBY[m.seed])m.img=SEEDBY[m.seed];const s=SEEDIMG.get(m.img);if(s)m.seed=s;});}tagSeeds();
+
+/* ===== v30: vistes noves (Jardins, Herbari, Laboratori, Més) i editor amb calaix ===== */
+const CAMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const PENI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg>';
+function renderJardins(){const ps=allPlants();const n0=st.spaceList.length;$('jCount').textContent=`${n0} ${plural(n0,'espai','espais')}`;
+ $('jList').innerHTML=st.spaceList.map(x=>{const S=st.spaces[x.k];const n=ps.filter(p=>p.space===x.k).length;const pr=S.items.filter(o=>{const d=def(o.t);return isPlantD(d)&&isProp(o);}).length;
+  return `<div class="jcard"><button class="jopen" type="button" data-space="${x.k}"><span class="jimg">${S.photo?`<img src="${S.photo}" alt="">`:CAMI}</span><span class="jm"><b>${esc(x.n)}</b><span class="sub">${x.ext?'Exterior':'Interior'} · ${n} ${plural(n,'planta','plantes')}${pr?` · ${pr} ${plural(pr,'proposta','propostes')}`:''}</span>${S.photo?'':'<span class="sub">Encara sense foto</span>'}</span></button><button class="ib" type="button" data-sedit2="${x.k}" aria-label="Edita ${esc(x.n)}">${PENI}</button></div>`;}).join('')+`<button class="bigbtn ghost" type="button" data-snew2>+ Espai nou</button>`;
+ renderSpForm();renderShop();}
+$('v-jardins').addEventListener('click',e=>{const b=e.target.closest('[data-space]');if(b){setMode(null);st.cur=b.dataset.space;sel=null;spForm=null;save();go('disseny');return;}
+ const ed=e.target.closest('[data-sedit2]');if(ed){spForm={edit:ed.dataset.sedit2};renderSpForm();$('spForm').scrollIntoView({block:'nearest',behavior:'smooth'});return;}
+ if(e.target.closest('[data-snew2]')){spForm={new:true};renderSpForm();$('spForm').scrollIntoView({block:'nearest'});const n=$('spName');if(n)n.focus();}});
+
+let hFam='all',hQ='';
+function renderHerbari(){const lib=mine.filter(m=>m.cat==='p');const FO=FAM.map(f=>f[0]);const cnt={};lib.forEach(m=>{const f=famM(m);cnt[f]=(cnt[f]||0)+1;});
+ const fams=[['all','Totes'],...FAM.filter(f=>f[0]!=='all'&&cnt[f[0]]),...(cnt.x?[['x','Sense identificar']]:[])];if(hFam!=='all'&&!cnt[hFam])hFam='all';
+ $('hCount').textContent=`${lib.length} ${plural(lib.length,'planta','plantes')}`;
+ $('hFam').innerHTML=fams.map(([k,n])=>`<button class="chip" type="button" aria-pressed="${k===hFam}" data-hf="${k}">${n} ${k==='all'?lib.length:cnt[k]}</button>`).join('');
+ const q=norm(hQ.trim());let list=lib.slice().sort((a,b)=>((FO.indexOf(famM(a))+99)%99-(FO.indexOf(famM(b))+99)%99)||a.n.localeCompare(b.n,'ca'));
+ if(q)list=list.filter(m=>norm(m.n+' '+(m.sp&&SP[m.sp]?SP[m.sp].n+' '+(SP[m.sp].alt||'')+' '+SP[m.sp].lat:'')).includes(q));else if(hFam!=='all')list=list.filter(m=>famM(m)===hFam);
+ const have=new Set(allPlants().map(p=>p.d.id));
+ $('hGrid').innerHTML=list.length?list.map(m=>{const x=m.sp&&SP[m.sp];return `<button class="hcard" type="button" data-hm="${m.id}"><span class="hpic"><img src="${m.img}" alt="" loading="lazy"></span><span class="hn">${esc(m.n)}</span><span class="hl">${x?esc(x.lat):'sense identificar'}</span>${have.has(m.id)?'<span class="hok" aria-label="La tens">✓</span>':''}</button>`;}).join(''):`<div class="empty">Cap planta de l'herbari coincideix amb «${esc(hQ.trim())}».</div>`;}
+$('hFam').onclick=e=>{const b=e.target.closest('[data-hf]');if(!b)return;hFam=b.dataset.hf;hQ='';$('hQ').value='';renderHerbari();};
+$('hQ').oninput=e=>{hQ=e.target.value;renderHerbari();};
+$('hGrid').onclick=e=>{const b=e.target.closest('[data-hm]');if(!b)return;const m=mine.find(x=>x.id===b.dataset.hm);if(!m)return;if(m.sp&&SP[m.sp])openCare(m.sp,m);else say('Aquesta planta encara no té l\'espècie triada: tria-la a la seva fitxa quan la col·loquis en un espai.');};
+$('hCam').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)openCut(f,{cat:'p'});};
+
+function cutCardHTML(p,s){const day=Math.max(0,diffDays(p.o.c||TODAY(),TODAY()));const pct=Math.min(100,Math.round(day/21*100));const change=s.never||s.left<=0;
+ return `<div class="card"><button class="open" type="button" data-plant="${p.o.id}" style="min-height:0"><span class="pm" style="flex:1"><span class="nm">${esc(pName(p))} · ${esc(p.spaceName)}</span><span class="sb">Dia ${day} de ~21 per arrelar</span></span></button><div class="bar"><i style="width:${pct}%"></i></div><div class="sub">${day>=21?'Si les arrels fan 3-5 cm, ja la pots passar a terra.':change?'Toca canviar-li l\'aigua.':`Aigua canviada ${agoTxt(s,true)}.`}</div>${change?`<button class="wbtn" type="button" data-water="${p.o.id}">Aigua canviada</button>`:''}</div>`;}
+function renderLab(){$('labSeg').querySelectorAll('[data-lt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lt===labTab)));
+ const dg=labTab==='diag';$('v-diag').hidden=!dg;$('labCuts').hidden=dg;if(dg){renderDiag();return;}
+ const ps=allPlants();const cuts=ps.filter(isCut);let h=`<div class="sec"><div class="sec-h"><h2>Esqueixos en aigua</h2><span>${cuts.length||''}</span></div>`;
+ h+=cuts.length?cuts.map(p=>cutCardHTML(p,status(p))).join(''):`<div class="empty-card"><b>Cap esqueix en aigua</b>Quan en posis un, retalla'l o tria «Esqueix» com a espècie i col·loca'l en un espai. Aquí veuràs quants dies porta i quan toca canviar l'aigua.</div>`;
+ h+=`</div>`;const moms=ps.filter(p=>kidsOf(p.o.id).length);
+ h+=`<div class="sec"><div class="sec-h"><h2>Plantes mare i filles</h2><span>${moms.length||''}</span></div>`;
+ h+=moms.length?`<div class="plist">${moms.map(p=>{const k=kidsOf(p.o.id);return `<div class="prow"><button class="open" type="button" data-plant="${p.o.id}">${thumb(p)}<span class="pm"><span class="nm">${esc(pName(p))}</span><span class="sb">${k.length} ${plural(k.length,'filla','filles')}: ${esc(k.map(x=>pName(x)).join(', '))}</span></span></button></div>`;}).join('')}</div>`:`<div class="empty-card"><b>Encara no hi ha famílies</b>Quan divideixis una planta o arreli un esqueix, a la fitxa de la planta nova, a «Família», indica de quina planta ve. Aquí veuràs cada planta mare amb les seves filles.</div>`;
+ h+=`</div>`;$('labCuts').innerHTML=h;}
+$('labSeg').onclick=e=>{const b=e.target.closest('[data-lt]');if(!b)return;labTab=b.dataset.lt;renderLab();};
+$('labCuts').onclick=e=>{const w=e.target.closest('[data-water]');if(w){water(w.dataset.water);renderLab();updateBadge();return;}const p=e.target.closest('[data-plant]');if(p)openPlant(p.dataset.plant);};
+
+function renderMes(){const t=town();const row=(attr,tt,sub)=>`<button class="mbtn" type="button" ${attr}><span><b>${tt}</b><span class="sub">${sub}</span></span><span aria-hidden="true">›</span></button>`;
+ $('mesTop').innerHTML=row('data-townopen','Població',`${esc(t.n)} · el reg i els avisos s'ajusten al seu clima`)+
+  row('data-trip','Vacances',st.trip?`Del ${fmtDate(st.trip.from)} al ${fmtDate(st.trip.to)}`:'Quines plantes aguanten soles i calendari per a qui les cuidi')+
+  row('data-onbagain','Benvinguda','Torna a veure com funciona Verdeja');}
+$('v-mes').addEventListener('click',e=>{if(e.target.closest('[data-townopen]')){openTown();return;}if(e.target.closest('[data-trip]')){openTrip();return;}if(e.target.closest('[data-onbagain]'))openOnb();});
+
+function myPlantsHTML(){const ps=allPlants();const props=[];SPACES.forEach(([k,n])=>st.spaces[k].items.forEach(o=>{const d=def(o.t);if(isPlantD(d)&&isProp(o))props.push({o,d,space:k,spaceName:n});}));
+ if(!ps.length&&!props.length)return '';
+ const card=(p,real)=>`<div class="mpc"><button class="mpo" type="button" ${real?`data-plant="${p.o.id}"`:`data-propopen="${p.o.id}" data-sp="${p.space}"`}><span class="mpi"><img src="${p.d.img}" alt="" loading="lazy"></span><span class="mpn">${esc(real?pName(p):p.d.n)}</span><span class="mps">${esc(p.spaceName)}</span></button>${real?'<span class="mpk ok" aria-label="La tens">✓</span>':`<button class="mpk add" type="button" data-real2="${p.o.id}" aria-label="La tinc: afegeix ${esc(p.d.n)} a les teves plantes">+</button>`}</div>`;
+ return `<div class="sec"><div class="sec-h"><h2>Les meves plantes</h2><span>${ps.length}${props.length?` · ${props.length} ${plural(props.length,'proposta','propostes')}`:''}</span></div><div class="mprow">${ps.map(p=>card(p,true)).join('')}${props.map(p=>card(p,false)).join('')}</div>${props.length?'<div class="sub">Les que tenen + són propostes: toca el + quan ja la tinguis i comptarà per al reg.</div>':''}</div>`;}
+
+let dTab=null,lastDT='add',prevSelKey=null;
+function dShow(t){dTab=t;if(t)lastDT=t;const D=$('drawer');D.classList.toggle('open',!!t);D.querySelectorAll('[data-dt]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.dt===t)));D.querySelectorAll('[data-dpane]').forEach(p=>p.hidden=p.dataset.dpane!==t);const bd=D.querySelector('.dbody');if(bd)bd.scrollTop=0;requestAnimationFrame(fitBox);}
+$('drawer').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(b){dShow(dTab===b.dataset.dt?null:b.dataset.dt);return;}if(e.target.closest('[data-dtoggle]'))dShow(dTab?null:(lastDT==='sel'&&$('dtSel').hidden?'add':lastDT));});
+function syncDrawer(){const b=$('dtSel');if(!b)return;const key=mode?('m:'+mode):(sel?'s:'+sel:null);b.hidden=!key;
+ if(key){if(mode)b.textContent={sun:'Zones de sol',measure:'Mides',clone:'Esborra'}[mode]||'Eina';else{const o=sp().items.find(x=>x.id===sel);const d=o&&def(o.t);b.textContent=d&&d.cat==='p'?'Planta':'Selecció';}}
+ if(view==='disseny'){if(key&&key!==prevSelKey)dShow('sel');else if(!key&&dTab==='sel')dShow(null);}
+ prevSelKey=key;}
+renderTools=(f=>function(){f();syncDrawer();})(renderTools);
+function fitBox(){const B=$('stageBox');if(B&&B.clientHeight)B.style.setProperty('--stageH',Math.max(140,B.clientHeight-12)+'px');}
+addEventListener('resize',fitBox);try{new ResizeObserver(fitBox).observe($('stageBox'));}catch(e){}
+function edOpen(){$('edName').textContent=spaceName(st.cur);prevSelKey=null;syncDrawer();if(!sp().photo&&!sp().items.length)dShow('tools');else if(!sel&&!mode)dShow(null);requestAnimationFrame(fitBox);}
+$('v-disseny').addEventListener('click',e=>{if(e.target.closest('[data-edback]')){sel=null;go('jardins');}});
 async function boot(){
  if(await idbOpen()){const all=await idbAll();Object.entries(all).forEach(([k,v])=>imgStored.set(k,v));
   mine.forEach(m=>{if(!m.img&&all['lib:'+m.id])m.img=all['lib:'+m.id];});tagSeeds();
