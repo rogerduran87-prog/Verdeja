@@ -37,7 +37,7 @@ A Chrome, amb l'adreça nova oberta: menú ⋮ › *Instal·la l'app* (o *Afegei
 ## Quan facis canvis
 
 1. Substitueix els fitxers que hagis canviat.
-2. Obre `sw.js` i puja el número de la línia `const VERSIO='verdeja-4'` (a `verdeja-5`, etc.). Si no ho fas, els mòbils continuaran amb la versió guardada.
+2. Obre `sw.js` i puja el número de la línia `const VERSIO='verdeja-5'` (a `verdeja-6`, etc.). Si no ho fas, els mòbils continuaran amb la versió guardada.
 
 ## Què no funciona fora de Claude
 

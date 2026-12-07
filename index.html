@@ -12,7 +12,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap">
 <style>
 /* Layout: eina d'una columna — pestanyes d'espai, foto com a escenari, controls i biblioteca a sota (polze-primer al mòbil) */
 :root{
@@ -486,6 +486,64 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
 .askimg{width:100%;max-height:300px;object-fit:cover;border-radius:6px}
 .askout{font-size:.95rem;line-height:1.45;background:var(--bg);border-radius:6px;padding:10px 12px}
 .idbox{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line2);padding-bottom:10px}
+
+/* ===== Pell «mockup»: sempre fosca, oliva, crema i daurat ===== */
+:root:root:root{color-scheme:dark;
+ --bg:#18211A;--panel:#222D22;--ink:#F1EADA;--muted:#B9B8A2;--line:#334032;--line2:#2B372A;
+ --accent:#EFE6D0;--accent-ink:#1C241B;--ok:#9DBE7A;--sun:#D9B45E;--danger:#F0957A;
+ --leaf:#2E3A2B;--chip:#EFE6D0;--goodbg:#2F3E2A;--goodink:#CFE3B6;--badbg:#4A2A22;--badink:#F6C2B3;
+ --sunbg:#3B3218;--sunink:#F2DC9C;--sunink2:#1C1608;--band:#18211A;--band2:#18211A;--bandink:#F1EADA;--alertbg:#2B2615;--alertink:#F4E7BF;
+ --cream:#EFE6D2;--creamink:#1F271C;--gold:#D9B45E;
+ --display:"Fraunces",Georgia,serif}
+body{background:var(--bg) radial-gradient(120% 60% at 100% 0%,#24331F 0,transparent 60%) no-repeat}
+h1,h2,h3,.pname h1,.tools .name,.recs h3,.shop h3,.sec-h h2{font-family:var(--display);letter-spacing:0}
+.vh{background:transparent;padding-top:22px;padding-bottom:10px}
+.vh h1{font-family:var(--display);font-weight:600;font-size:2.6rem;color:var(--ink);display:flex;align-items:center;gap:10px}
+.vh h1::before{content:"";width:34px;height:34px;flex-shrink:0;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22V11M12 13C8 13 5 10 5 5c4 0 7 3 7 8zM12 11c0-5 3-8 7-8 0 5-3 8-7 8zM12 17c-3 0-5-2-5-5 3 0 5 2 5 5zM12 17c0-3 2-5 5-5 0 3-2 5-5 5z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22V11M12 13C8 13 5 10 5 5c4 0 7 3 7 8zM12 11c0-5 3-8 7-8 0 5-3 8-7 8zM12 17c-3 0-5-2-5-5 3 0 5 2 5 5zM12 17c0-3 2-5 5-5 0 3-2 5-5 5z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat}
+.vh .sub,.vh .date,.vh .hcount{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:.85rem;color:var(--muted)}
+.sec-h{border-bottom:0}
+.sec-h h2{font-weight:600;font-size:1.3rem}
+.card,.tools,.lib,.recs,.spform,.sunsim,.alert.tip,.wxnote,.calcard{background:var(--panel);border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 8px 24px -14px rgba(0,0,0,.6)}
+.plist{gap:10px}
+.prow{background:var(--cream);color:var(--creamink);border-radius:18px;box-shadow:0 8px 20px -14px rgba(0,0,0,.7)}
+.prow .pm .nm{color:var(--creamink)}.prow .pm .sb,.prow .pics{color:#55604B}.prow .pics .late,.prow .sb.late{color:#A33A1F}
+.prow .th{background:#E2D8BE;border-radius:12px}
+.prow .wbtn{background:#2F3E2A;color:var(--cream)}.prow .wbtn.ghost{background:transparent;color:#2F3E2A;border-color:#2F3E2A}
+.wbtn,.bigbtn,.btn.primary{background:var(--cream);color:var(--creamink);border-color:var(--cream)}
+.bigbtn.ghost,.btn{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid var(--line)}
+.btn.primary{border:0}
+.alert{border-radius:20px}
+.alert.sun{background:var(--sunbg);color:var(--sunink)}
+.lib-item{background:var(--cream);color:var(--creamink);border-radius:14px;box-shadow:0 6px 16px -12px rgba(0,0,0,.8)}
+.lib-item .nd{color:#55604B}
+.chip[aria-pressed="true"],.famchips .chip[aria-pressed="true"],.tab[aria-selected="true"],.modes .btn[aria-pressed="true"],.seg button[aria-pressed="true"],.pill[aria-pressed="true"]{background:var(--cream);color:var(--creamink);border-color:var(--cream)}
+.tab,.famchips .chip,.pill{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--ink)}
+#stage{border-radius:22px;box-shadow:0 18px 40px -20px rgba(0,0,0,.9)}
+.hero{border-radius:22px;background:var(--cream)}
+.picgrid{border-color:var(--gold);background:var(--panel);border-radius:0}
+.picgrid svg{color:var(--gold)}
+.tag{background:rgba(255,255,255,.05);border-color:var(--line)}
+.shop{background:var(--panel);color:var(--ink);border-radius:20px}.shop h3 span,.shop .sb,.shop .lbl2{color:var(--muted)}.shop .btn{background:rgba(255,255,255,.06);color:var(--ink)}
+.buyline{background:var(--sunbg);color:var(--sunink)}.buyline .btn{background:var(--cream);color:var(--creamink)}
+.tabbar{background:rgba(24,33,26,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.tabbar button{color:var(--muted)}
+.tabbar button[aria-current="page"]{color:var(--ink)}
+.tabbar button[aria-current="page"] svg{background:var(--cream);color:var(--creamink)}
+.status{background:var(--cream);color:var(--creamink)}
+.empty-card{border-color:var(--line);border-radius:20px}
+.strip span.on{background:var(--ok)}
+.bar i{background:var(--gold)}
+
+/* Disseny: la foto mana */
+#v-disseny .stage-box{margin:2px -10px 0}
+#v-disseny #stage{border-radius:24px;box-shadow:0 22px 50px -22px rgba(0,0,0,.95),0 0 0 1px rgba(239,230,208,.08)}
+#v-disseny .vh{padding-bottom:4px}
+.edbar{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.edbar .btn{flex:0 0 auto;min-height:44px;padding:8px 14px}
+.edbar #undoB,.edbar #redoB{font-size:0;gap:0;width:44px;padding:0;justify-content:center}
+.edbar #undoB svg,.edbar #redoB svg{width:20px;height:20px}
+.edsep{width:1px;height:26px;background:var(--line);flex:0 0 auto;margin:0 2px}
+#v-disseny .modes .btn{min-height:40px;font-size:.86rem}
 </style>
 
 <section class="view" id="v-avui"></section>
@@ -499,18 +557,21 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
   </header>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="spform" id="spForm" hidden></div>
-  <div class="row">
-    <span class="btn primary pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de l'espai<input type="file" id="camIn" accept="image/*" capture="environment" aria-label="Fes una foto de l'espai"></span>
+  
+  
+  
+  
+  
+  <div class="stage-box"><div id="stage"></div></div>
+  <div class="edbar"><button class="btn" type="button" id="undoB" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfés</button><button class="btn" type="button" id="redoB" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Refés</button><span class="edsep" aria-hidden="true"></span><span class="btn primary pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto<input type="file" id="camIn" accept="image/*" capture="environment" aria-label="Fes una foto de l'espai"></span>
     <span class="btn pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg>Galeria<input type="file" id="galIn" accept="image/*" aria-label="Tria una foto de l'espai de la galeria"></span>
-  </div>
+  </div></div>
   <div class="modes" id="modes">
     <button class="btn" type="button" data-mode="sun" aria-pressed="false">Zones de sol</button>
     <button class="btn" type="button" data-mode="measure" aria-pressed="false">Mides reals</button>
     <button class="btn" type="button" data-mode="clone" aria-pressed="false">Esborra de la foto</button>
   </div>
   <div class="note" id="note" hidden></div>
-  <div class="row undorow"><button class="btn" type="button" id="undoB" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Desfés</button><button class="btn" type="button" id="redoB" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Refés</button></div>
-  <div class="stage-box"><div id="stage"></div></div>
   <div class="tools" id="tools"></div>
   <div class="lib">
     <div class="chips" id="chips"></div>
@@ -1038,7 +1099,7 @@ function renderSpForm(){const f=$('spForm');if(!spForm){f.hidden=true;f.innerHTM
  <label class="field" for="spName">Nom<input id="spName" type="text" maxlength="30" value="${esc(s.n)}" placeholder="Ex.: Terrassa dels pares"></label>
  <label class="check" for="spExt"><input type="checkbox" id="spExt" ${s.ext?'checked':''}>És exterior (balcó, terrassa, pati)</label>
  ${spForm.edit&&spForm.armed?(()=>{const S=st.spaces[spForm.edit];const n=S.items.length;const pl=S.items.filter(o=>{const d=def(o.t);return d&&d.cat==='p'&&!d.buy;}).length;return `<div class="spwarn">S'esborrarà ${esc(s.n)} amb la seva foto${n?`, ${n} ${plural(n,'cosa col·locada','coses col·locades')}`:''}${pl?` i el registre de reg i el diari de ${pl} ${plural(pl,'planta','plantes')}`:''}. No es pot desfer. Les coses de la teva biblioteca no s'esborren.</div>`;})():''}<div class="row"><button class="btn primary" type="button" data-sf="save">Desa</button><button class="btn" type="button" data-sf="cancel">Cancel·la</button>${spForm.edit&&st.spaceList.length>1?`<button class="btn warn" type="button" data-sf="del">${spForm.armed?'Toca de nou per esborrar':'Esborra l\'espai'}</button>`:''}</div>`;}
-function fitStage(){const img=new Image();img.onload=()=>{ratio=img.naturalWidth/img.naturalHeight;ratioReady=true;stage.style.aspectRatio=ratio;stage.style.width=`min(100%, calc(62vh * ${ratio}))`;setupSun();renderStage();};img.src=bgSrc();}
+function fitStage(){const img=new Image();img.onload=()=>{ratio=img.naturalWidth/img.naturalHeight;ratioReady=true;stage.style.aspectRatio=ratio;stage.style.width=`min(100%, calc(70vh * ${ratio}))`;setupSun();renderStage();};img.src=bgSrc();}
 function place(el,o){el.style.left=o.x*100+'%';el.style.top=o.y*100+'%';el.style.width=o.s*100+'%';el.style.transform=`translate(-50%,-50%) rotate(${o.r}deg) scaleX(${o.f?-1:1})`;}
 function renderStage(){stage.innerHTML=`<img class="bg" alt="" src="${bgSrc()}">`;stage.appendChild(sunCv);
  if(!sp().photo&&!sp().items.length)stage.insertAdjacentHTML('beforeend','<div class="stage-empty">Fes una foto de l\'espai amb el botó de dalt</div>');
