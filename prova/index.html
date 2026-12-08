@@ -762,6 +762,74 @@ h1,h2,h3,.pname h1,.tools .name,.recs h3,.shop h3,.sec-h h2{font-family:var(--di
 #selbar button:active{background:#E3DCC6}
 #selbar svg{width:20px;height:20px}
 #selbar .sbdel{color:#A33A1F}
+
+/* Biblioteca, ronda 1: més a prop del mockup */
+#v-herbari{gap:12px;padding-top:6px}
+.bbrand{display:flex;align-items:center;gap:10px;padding:10px 2px 0}
+.bbrand b{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:2.5rem;line-height:1;color:#F3ECDC}
+.bleaf{width:40px;height:40px;background:#D9B45E;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22V11M12 13C8 13 5 10 5 5c4 0 7 3 7 8zM12 11c0-5 3-8 7-8 0 5-3 8-7 8zM12 17c-3 0-5-2-5-5 3 0 5 2 5 5zM12 17c0-3 2-5 5-5 0 3-2 5-5 5z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22V11M12 13C8 13 5 10 5 5c4 0 7 3 7 8zM12 11c0-5 3-8 7-8 0 5-3 8-7 8zM12 17c-3 0-5-2-5-5 3 0 5 2 5 5zM12 17c0-3 2-5 5-5 0 3-2 5-5 5z' fill='black'/%3E%3C/svg%3E") center/contain no-repeat}
+.btitle{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid rgba(243,236,220,.1);border-radius:18px;padding:12px 12px 12px 16px}
+.btitle h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.45rem;line-height:1.1;margin:0;color:#F3ECDC}
+.btitle h1::before{display:none}
+.btitle div>span{font-size:.86rem;color:#D3CFBA}
+.bcount{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;border:1px solid rgba(243,236,220,.22);border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:600;color:#F3ECDC;background:rgba(255,255,255,.05)}
+.bcount svg{width:16px;height:16px;color:#9DBE7A}
+.bcats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bcat{min-height:62px;border:1px solid rgba(243,236,220,.12);background:rgba(255,255,255,.05);color:#F3ECDC;border-radius:14px;font:inherit;font-size:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px 2px}
+.bcat svg{width:24px;height:24px}
+.bcat[aria-pressed="true"]{background:#F3ECDC;color:#1F2619;border-color:#F3ECDC;font-weight:700}
+.bsearch{position:relative}
+.bsearch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#D3CFBA;pointer-events:none}
+#v-herbari .bsearch .libq{padding-left:44px;background:rgba(255,255,255,.07);border:1px solid rgba(243,236,220,.22);border-radius:999px;min-height:48px}
+#v-herbari .famchips[hidden]{display:none}
+/* targetes horitzontals compactes */
+.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hgrid .lcard{display:grid;grid-template-columns:47% minmax(0,1fr);grid-template-areas:"img body" "foot foot";column-gap:8px;padding:6px;border-radius:14px}
+.hgrid .lthumb{grid-area:img;height:112px;padding:4px;border-radius:10px}
+.hgrid .lthumb img{max-height:104px}
+.hgrid .lbody{grid-area:body;padding:4px 0 0;gap:2px}
+.hgrid .lname b{font-size:.92rem}
+.hgrid .lname i{font-size:.66rem}
+.hgrid .lmeta{padding-top:4px;gap:2px}
+.hgrid .lmeta li{font-size:.64rem;gap:4px}
+.hgrid .lmeta svg{width:12px;height:12px}
+.hgrid .lfoot{grid-area:foot;padding-top:4px}
+.hgrid .lpill{font-size:.64rem;padding:3px 8px}
+.hgrid .ladd{width:36px;height:36px;position:relative}
+.hgrid .ladd::after{content:"";position:absolute;inset:-4px}
+.hgrid .ladd svg{width:18px;height:18px}
+/* barra inferior amb subratllat */
+.tabbar button[aria-current="page"] svg{background:none!important;color:#F3ECDC}
+.tabbar button[aria-current="page"]{color:#F3ECDC}
+.tabbar button[aria-current="page"]::after{content:"";position:absolute;left:24%;right:24%;bottom:3px;height:3px;border-radius:2px;background:#D9B45E}
+
+/* ronda 1b: mides com el mockup */
+#v-herbari{font-size:15px}
+.bbrand b{font-size:2.3rem}
+.btitle{padding:10px 10px 10px 14px}
+.btitle h1{font-size:1.2rem;white-space:nowrap}
+.btitle div>span{font-size:.78rem}
+.bcount{font-size:.75rem;padding:6px 10px}
+.bcat{min-height:54px;font-size:.74rem;border-radius:12px}
+.bcat svg{width:20px;height:20px}
+.bsearch{display:flex;gap:8px;align-items:center}
+.bsearch .libq{flex:1;min-width:0}
+.bsearch svg:first-child{left:14px}
+.bfilt{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px;border-radius:999px;border:1px solid rgba(243,236,220,.25);background:rgba(255,255,255,.05);color:#F3ECDC;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+.bfilt svg{position:static!important;transform:none!important;width:18px!important;height:18px!important;color:#F3ECDC!important}
+#v-herbari .bsearch .libq{font-size:.92rem;min-height:46px}
+#v-herbari:not(.showfam) #hFam{display:none}
+.hgrid{gap:7px}
+.hgrid .lcard{grid-template-columns:44% minmax(0,1fr);column-gap:7px;padding:5px;border-radius:12px}
+.hgrid .lthumb{height:100px}
+.hgrid .lthumb img{max-height:94px}
+.hgrid .lname b{font-family:var(--body);font-weight:700;font-size:.84rem}
+.hgrid .lname i{font-size:.62rem}
+.hgrid .lmeta li{font-size:.6rem;align-items:flex-start}
+.hgrid .lmeta li span{white-space:normal;line-height:1.15;overflow:visible}
+.hgrid .lpill{font-size:.6rem;padding:3px 7px}
+.hgrid .ladd{width:32px;height:32px}
+.hgrid .ladd svg{width:16px;height:16px}
 </style>
 
 <section class="view" id="v-avui"></section>
@@ -776,8 +844,10 @@ h1,h2,h3,.pname h1,.tools .name,.recs h3,.shop h3,.sec-h h2{font-family:var(--di
 </section>
 
 <section class="view" id="v-herbari" hidden>
-  <header class="vh"><h1>Biblioteca</h1><div class="sub" id="hCount"></div></header>
-  <input class="libq" id="hQ" type="search" placeholder="Busca: romaní, potus, cua de burro…" aria-label="Busca a la biblioteca">
+  <div class="bbrand"><span class="bleaf" aria-hidden="true"></span><b>Verdeja</b></div>
+  <div class="btitle"><div><h1>Biblioteca d'elements</h1><span>Afegeix elements al teu projecte</span></div><span class="bcount" id="hCount"></span></div>
+  <div class="bcats" id="hCats" role="group" aria-label="Categories"></div>
+  <div class="bsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="libq" id="hQ" type="search" placeholder="Cerca una planta o element…" aria-label="Busca a la biblioteca"><button class="bfilt" type="button" id="hFilt" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Filtra</button></div>
   <div class="famchips" id="hFam" role="group" aria-label="Famílies"></div>
   <div class="hgrid" id="hGrid"></div>
   <span class="bigbtn ghost pickbig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Afegeix una planta teva<input type="file" id="hCam" accept="image/*" capture="environment" aria-label="Fes una foto d'una planta per afegir-la a l'herbari"></span>
@@ -2487,15 +2557,19 @@ $('v-jardins').addEventListener('click',e=>{const b=e.target.closest('[data-spac
  const ed=e.target.closest('[data-sedit2]');if(ed){spForm={edit:ed.dataset.sedit2};renderSpForm();$('spForm').scrollIntoView({block:'nearest',behavior:'smooth'});return;}
  if(e.target.closest('[data-snew2]')){spForm={new:true};renderSpForm();$('spForm').scrollIntoView({block:'nearest'});const n=$('spName');if(n)n.focus();}});
 
-let hFam='all',hQ='';
-function renderHerbari(){const lib=mine.filter(m=>m.cat==='p');const FO=FAM.map(f=>f[0]);const cnt={};lib.forEach(m=>{const f=famM(m);cnt[f]=(cnt[f]||0)+1;});
+let hFam='all',hQ='',hCat='p';
+const HCI={p:'<path d="M12 21v-6"/><path d="M12 15c-3.5 0-6-2.3-6-5.5S8.5 4 12 4s6 2.3 6 5.5-2.5 5.5-6 5.5z"/><path d="M9 21h6"/>',t:'<path d="M5 8h14l-2 12H7z"/><path d="M4 5h16v3H4z"/>',m:'<path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 11h18v5H3z"/><path d="M5 16v3M19 16v3"/>',d:'<path d="M12 3v3"/><path d="M8 6h8l1 3H7z"/><path d="M7 9h10v9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><path d="M12 13v3"/>'};
+function renderHerbari(){const lib=mine.filter(m=>m.cat===hCat);
+ $('hCats').innerHTML=CATS.map(([k,n])=>`<button class="bcat" type="button" aria-pressed="${k===hCat}" data-hc="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HCI[k]||''}</svg>${n}</button>`).join('');$('hFam').hidden=hCat!=='p';const FO=FAM.map(f=>f[0]);const cnt={};lib.forEach(m=>{const f=famM(m);cnt[f]=(cnt[f]||0)+1;});
  const fams=[['all','Totes'],...FAM.filter(f=>f[0]!=='all'&&cnt[f[0]]),...(cnt.x?[['x','Sense identificar']]:[])];if(hFam!=='all'&&!cnt[hFam])hFam='all';
- $('hCount').textContent=`${lib.length} ${plural(lib.length,'planta','plantes')}`;
+ $('hCount').innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15z"/></svg>${mine.length} elements`;
  $('hFam').innerHTML=fams.map(([k,n])=>`<button class="chip" type="button" aria-pressed="${k===hFam}" data-hf="${k}">${n} ${k==='all'?lib.length:cnt[k]}</button>`).join('');
  const q=norm(hQ.trim());let list=lib.slice().sort((a,b)=>((FO.indexOf(famM(a))+99)%99-(FO.indexOf(famM(b))+99)%99)||a.n.localeCompare(b.n,'ca'));
  if(q)list=list.filter(m=>norm(m.n+' '+(m.sp&&SP[m.sp]?SP[m.sp].n+' '+(SP[m.sp].alt||'')+' '+SP[m.sp].lat:'')).includes(q));else if(hFam!=='all')list=list.filter(m=>famM(m)===hFam);
  const have=new Set(allPlants().map(p=>p.d.id));
- $('hGrid').innerHTML=list.length?list.map(m=>libCard(m)).join(''):`<div class="empty">Cap planta de l'herbari coincideix amb «${esc(hQ.trim())}».</div>`;}
+ $('hGrid').innerHTML=list.length?list.map(m=>libCard(m)).join(''):`<div class="empty">${hQ.trim()?`Res no coincideix amb «${esc(hQ.trim())}».`:'Encara no hi ha res en aquesta categoria. Fes-ne una foto i retalla-la.'}</div>`;}
+$('hFilt').onclick=()=>{const f=$('v-herbari').classList.toggle('showfam');$('hFilt').setAttribute('aria-expanded',String(f));};
+$('hCats').onclick=e=>{const b=e.target.closest('[data-hc]');if(!b)return;hCat=b.dataset.hc;hFam='all';hQ='';$('hQ').value='';renderHerbari();};
 $('hFam').onclick=e=>{const b=e.target.closest('[data-hf]');if(!b)return;hFam=b.dataset.hf;hQ='';$('hQ').value='';renderHerbari();};
 $('hQ').oninput=e=>{hQ=e.target.value;renderHerbari();};
 $('hGrid').onclick=e=>{const ad=e.target.closest('[data-t]');if(ad){setMode(null);snap();const o=it(ad.dataset.t,.5,.6);sp().items.push(o);sel=o.id;save();go('disseny');say('Afegida a '+spaceName(st.cur));return;}
