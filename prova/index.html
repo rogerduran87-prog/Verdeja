@@ -905,6 +905,20 @@ body.editing .status{top:calc(70px + env(safe-area-inset-top,0px))}
 .edsave{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:rgba(24,33,26,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(243,236,220,.18);color:#F3ECDC;font:600 .92rem var(--body);cursor:pointer}
 .edsave svg{width:20px;height:20px}
 .edrail{top:calc(100px + env(safe-area-inset-top,0px))!important}
+
+/* Categories unificades */
+.ucats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -2px}
+.ucats::-webkit-scrollbar{display:none}
+.ucat{flex:0 0 auto;min-width:64px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 12px;border-radius:14px;border:1px solid rgba(243,236,220,.12);background:rgba(255,255,255,.05);color:#F3ECDC;font:600 .68rem/1.1 var(--body);cursor:pointer;white-space:nowrap}
+.ucat{padding:5px 10px}.ucat svg{width:20px!important;height:20px!important}
+.ucat svg{width:22px;height:22px}
+.ucat[aria-pressed="true"]{background:#DDE6C4;color:#1F2619;border-color:#DDE6C4}
+.drawer #chips,.drawer #famChips{display:none!important}
+#v-herbari #hFam,#v-herbari .bfilt{display:none!important}
+.drawer .filterbar{display:none}
+.drawer.showfilt .filterbar{display:flex!important;flex-wrap:wrap;gap:8px}
+.drawer.showfilt .filterbar,.drawer.showfilt .filterbar .sub{color:#E6DFC9}
+.dfilt[aria-expanded="true"]{background:#F3ECDC!important;color:#1F2619!important}
 </style>
 
 <section class="view" id="v-avui"></section>
@@ -2742,6 +2756,33 @@ addEventListener('resize',()=>requestAnimationFrame(placeSelbar));
  const save=document.createElement('button');save.type='button';save.className='edsave';save.innerHTML=SV('<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3"/><path d="M8 21v-7h8v7"/>')+'Desa';save.onclick=()=>$('exportBtn').click();E.appendChild(save);
  const upd=()=>{const x=$('edExt');if(x)x.textContent=(st.spaceList.find(z=>z.k===st.cur)||{}).ext?'exterior':'interior';};
  edOpen=(f=>function(){f();upd();})(edOpen);
+})();
+
+/* Categories unificades com el mockup: famílies de plantes + testos, mobles, decoració */
+const UCI={all:'<path d="M12 21v-6"/><path d="M12 15c-3.5 0-6-2.3-6-5.5S8.5 4 12 4s6 2.3 6 5.5-2.5 5.5-6 5.5z"/><path d="M9 21h6"/>',
+ int:'<path d="M7 14h10l-1.5 7h-7z"/><path d="M12 14V8"/><path d="M12 10c-3 0-5-2-5-5 3 0 5 2 5 5zM12 9c0-3 2-5 5-5 0 3-2 5-5 5z"/>',
+ suc:'<path d="M12 21V5a2 2 0 0 1 4 0v8"/><path d="M12 21V9a2 2 0 0 0-4 0v3"/><path d="M16 9h2a2 2 0 0 1 2 2v1M8 12H6a2 2 0 0 0-2 2v1"/><path d="M8 21h8"/>',
+ aro:'<path d="M12 21V4"/><path d="M12 8c-2 0-3.5-1-4-3M12 8c2 0 3.5-1 4-3M12 13c-2.5 0-4-1.2-4.5-3.5M12 13c2.5 0 4-1.2 4.5-3.5M12 18c-2.5 0-4-1.2-4.5-3.5M12 18c2.5 0 4-1.2 4.5-3.5"/>',
+ med:'<path d="M4 20C10 14 14 9 20 4"/><ellipse cx="9" cy="12" rx="3" ry="1.4" transform="rotate(-40 9 12)"/><ellipse cx="14" cy="8" rx="3" ry="1.4" transform="rotate(-40 14 8)"/><circle cx="15" cy="13" r="1.6"/>',
+ arb:'<path d="M12 21v-4"/><path d="M6 17a4 4 0 0 1-1-7.5A5 5 0 0 1 12 4a5 5 0 0 1 7 5.5A4 4 0 0 1 18 17z"/>',
+ enf:'<path d="M6 21c0-6 3-9 6-11s6-5 6-8"/><path d="M9 15c-2 0-3-1.5-3-3 2 0 3 1.5 3 3zM13 9c0-2 1.5-3 3-3 0 2-1.5 3-3 3z"/>',
+ flo:'<circle cx="12" cy="9" r="2.2"/><path d="M12 6.8C12 3.5 8.6 3.6 9.6 6.4M12 6.8c0-3.3 3.4-3.2 2.4-.4M9.8 9c-3.3 0-3.2 3.4-.4 2.4M14.2 9c3.3 0 3.2 3.4.4 2.4M12 11.2V21"/><path d="M12 17c-2 0-3.5-1.2-3.5-3 2 0 3.5 1.2 3.5 3z"/>',
+ bon:'<path d="M6 20h12"/><path d="M8 20l1-3h6l1 3"/><path d="M12 17v-4c0-2-2-3-4-3"/><path d="M12 13c1.5-1 3-1.5 5-1"/><path d="M4 10c0-2 2-3 4-3s3 1.5 3 3H4zM13 12c0-2 2-3 4-3s3 1.5 3 3z"/>',
+ hort:'<path d="M14 10 4 20"/><path d="M14 10c2-2 5-2 6 0-1 1-3 2-6 0zM14 10c2-2 2-5 0-6-1 1-2 3 0 6z"/><path d="M8 14l2 2M6 16l2 2"/>',
+ gen:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15z"/><path d="M5 19 13 11"/>',x:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3 2.4c-.6.2-.5.8-.5 1.6M12 16.5v.01"/>',
+ t:'<path d="M5 8h14l-2 12H7z"/><path d="M4 5h16v3H4z"/>',m:'<path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 11h18v5H3z"/><path d="M5 16v3M19 16v3"/>',d:'<path d="M12 3v3"/><path d="M8 6h8l1 3H7z"/><path d="M7 9h10v9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><path d="M12 13v3"/>'};
+function ucatsHTML(curCat,curFam){const pl=mine.filter(m=>m.cat==='p');const cnt={};pl.forEach(m=>{const f=famM(m);cnt[f]=(cnt[f]||0)+1;});
+ const items=[['p:all','Totes',UCI.all],...FAM.filter(f=>f[0]!=='all'&&cnt[f[0]]).map(f=>['p:'+f[0],f[1],UCI[f[0]]||UCI.gen]),...(cnt.x?[['p:x','Sense identificar',UCI.x]]:[]),['t','Testos',UCI.t],['m','Mobles',UCI.m],['d','Decoració',UCI.d]];
+ const sel=curCat==='p'?'p:'+(curFam||'all'):curCat;
+ return items.map(([k,n,ic])=>`<button class="ucat" type="button" data-uc="${k}" aria-pressed="${k===sel}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${n}</button>`).join('');}
+(function(){const L=document.querySelector('#drawer .lib');const U=document.createElement('div');U.className='ucats';U.id='ucats';U.setAttribute('role','group');U.setAttribute('aria-label','Categories');
+ L.insertBefore(U,$('famBar'));
+ const draw=()=>{U.innerHTML=ucatsHTML(cat,libFam);const a=U.querySelector('[aria-pressed="true"]');if(a&&U.scrollWidth>U.clientWidth){const r=a.offsetLeft-U.clientWidth/2+a.offsetWidth/2;U.scrollLeft=Math.max(0,r);}};
+ renderLib=(f=>function(){f();draw();})(renderLib);
+ U.onclick=e=>{const b=e.target.closest('[data-uc]');if(!b)return;const k=b.dataset.uc;if(k.startsWith('p:')){cat='p';libFam=k.slice(2);}else{cat=k;}libMore=false;libQ='';$('libQ').value='';delArmed=null;try{localStorage.setItem('raconsVerds.libfam',libFam);}catch(_){}renderLib();};
+ const D=$('drawer');const F=D.querySelector('.dfilt');if(F){F.setAttribute('aria-label','Mostra els filtres');F.onclick=e=>{e.stopPropagation();const o=D.classList.toggle('showfilt');F.setAttribute('aria-expanded',String(o));if(!D.classList.contains('open'))dShow('add');};}
+ const H=$('hCats');if(H){H.className='ucats';renderHerbari=(f=>function(){f();H.innerHTML=ucatsHTML(hCat,hFam);})(renderHerbari);
+  H.onclick=e=>{const b=e.target.closest('[data-uc]');if(!b)return;const k=b.dataset.uc;if(k.startsWith('p:')){hCat='p';hFam=k.slice(2);}else{hCat=k;hFam='all';}hQ='';$('hQ').value='';renderHerbari();};}
 })();
 async function boot(){
  if(await idbOpen()){const all=await idbAll();Object.entries(all).forEach(([k,v])=>imgStored.set(k,v));
